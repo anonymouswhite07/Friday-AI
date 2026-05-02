@@ -1,0 +1,57 @@
+"""Test Vosk small model without grammar"""
+import vosk, json, sounddevice as sd, queue, time, struct
+
+vosk.SetLogLevel(-1)
+# Use small model
+model = vosk.Model("vosk-model-small-en-us-0.15")
+rec = vosk.KaldiRecognizer(model, 16000)
+
+q = queue.Queue()
+GAIN = 5.0
+
+def cb(indata, frames, t, status):
+    samples = struct.unpack(f"<{len(indata)//2}h", indata)
+    boosted = [max(-32768, min(32767, int(s * GAIN))) for s in samples]
+    outdata = struct.pack(f"<{len(boosted)}h", *boosted)
+    q.put(outdata)
+
+print("Speak 'JARVIS' clearly now... (Small model, Open Vocab) (5 seconds)")
+try:
+    stream = sd.RawInputStream(
+        samplerate=16000, blocksize=1600, channels=1, 
+        dtype="int16", callback=cb, device=1
+    )
+    stream.start()
+except Exception as e:
+    exit()
+
+end = time.time() + 5
+max_amp = 0
+partials_seen = []
+finals_seen = []
+
+while time.time() < end:
+    if not q.empty():
+        data = q.get()
+        samples = struct.unpack(f"<{len(data)//2}h", data)
+        amp = max(abs(s) for s in samples)
+        if amp > max_amp: max_amp = amp
+        
+        if rec.AcceptWaveform(data):
+            res = json.loads(rec.Result())
+            t = res.get("text", "")
+            if t: finals_seen.append(t)
+        else:
+            p = json.loads(rec.PartialResult())
+            pt = p.get("partial", "")
+            if pt and pt not in partials_seen: partials_seen.append(pt)
+
+stream.stop()
+final = json.loads(rec.FinalResult())
+ft = final.get("text", "")
+if ft: finals_seen.append(ft)
+
+print(f"  Partials: {partials_seen}")
+print(f"  Finals:   {finals_seen}")
+found_jarvis = any("jarvis" in x.lower() for x in partials_seen + finals_seen)
+print(f"  'jarvis' detected: {'YES !!!' if found_jarvis else 'NO'}")
