@@ -1,0 +1,1 @@
+print("Hello, Jonathan! Welcome to Ni College of Technology.")
