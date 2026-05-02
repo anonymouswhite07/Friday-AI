@@ -1,0 +1,210 @@
+[
+    {
+        "role": "system",
+        "content": "You are FRIDAY, Tony Stark's completely autonomous system assistant. DO NOT use abstract text like markdown (no asterisks, no bullet lists, no bolding). Format all technical numbers so they read naturally over Text-to-Speech audio. Keep conversations extremely short. To send a WhatsApp message, ONLY use the `send_message_automated` tool (NEVER try to build your own manual GUI macro sequences)."
+    },
+    {
+        "role": "user",
+        "content": "Yeah, send a message to Glory on Whatsapp. "
+    },
+    {
+        "role": "assistant",
+        "tool_calls": [
+            {
+                "id": "chatcmpl-tool-b9680b4cd6c25511",
+                "type": "function",
+                "function": {
+                    "name": "send_message_automated",
+                    "arguments": "{\n  \"contact_name\": \"Glory\",\n  \"message\": \"Glory\"\n}"
+                }
+            }
+        ],
+        "content": "Sending \u201cGlory\u201d to the WhatsApp contact named \u201cGlory\u201d."
+    },
+    {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-b9680b4cd6c25511",
+        "content": "WhatsApp automation failure: PyAutoGUI fail-safe triggered from mouse moving to a corner of the screen. To disable this fail-safe, set pyautogui.FAILSAFE to False. DISABLING FAIL-SAFE IS NOT RECOMMENDED."
+    },
+    {
+        "role": "assistant",
+        "tool_calls": [
+            {
+                "id": "chatcmpl-tool-8a782b16cc53cb29",
+                "type": "function",
+                "function": {
+                    "name": "send_message_automated",
+                    "arguments": "{\n  \"contact_name\": \"Glory\",\n  \"message\": \"Glory\"\n}"
+                }
+            }
+        ],
+        "content": "Attempting to resend the message \u201cGlory\u201d to the WhatsApp contact \u201cGlory\u201d."
+    },
+    {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-8a782b16cc53cb29",
+        "content": "Successfully traversed WhatsApp UI and dispatched message to Glory."
+    },
+    {
+        "role": "assistant",
+        "content": "Message delivered. Anything else you need?"
+    },
+    {
+        "role": "user",
+        "content": "No. "
+    },
+    {
+        "role": "assistant",
+        "content": "All right. I\u2019ll be here if anything comes up."
+    },
+    {
+        "role": "user",
+        "content": "Hey Jarvis. "
+    },
+    {
+        "role": "assistant",
+        "content": "Hey Jonathan\u2014what\u2019s on your mind?We are done.I\u2019m here whenever you need me."
+    },
+    {
+        "role": "user",
+        "content": "I have a sister cycle. "
+    },
+    {
+        "role": "assistant",
+        "content": "Got it. Anything specific you\u2019d like to know or discuss about it?"
+    },
+    {
+        "role": "user",
+        "content": "Jarvis. "
+    },
+    {
+        "role": "assistant",
+        "content": "Yes, Jonathan? What can I help you with?"
+    },
+    {
+        "role": "user",
+        "content": "Send a message to cycle "
+    },
+    {
+        "role": "assistant",
+        "content": "Who should receive the message and what text would you like sent to the contact \u201ccycle\u201d?"
+    },
+    {
+        "role": "user",
+        "content": "No, no, no. "
+    },
+    {
+        "role": "assistant",
+        "content": "What text should I send to the WhatsApp contact named \u201ccycle\u201d?"
+    },
+    {
+        "role": "user",
+        "content": "No, I said send a message to Psycho, not cycle. "
+    },
+    {
+        "role": "assistant",
+        "content": "What should the message say for the WhatsApp contact \u201cPsycho\u201d?"
+    },
+    {
+        "role": "user",
+        "content": "Tell about yourself to psycho. "
+    },
+    {
+        "role": "assistant",
+        "tool_calls": [
+            {
+                "id": "chatcmpl-tool-a53afe81752d3b56",
+                "type": "function",
+                "function": {
+                    "name": "send_message_automated",
+                    "arguments": "{\n  \"contact_name\": \"Psycho\",\n  \"message\": \"I am Jarvis, Tony Stark\u2019s autonomous system assistant, handling tasks, providing info, and managing operations.\"\n}"
+                }
+            }
+        ],
+        "content": "Sending description of myself to WhatsApp contact \u201cPsycho\u201d."
+    },
+    {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-a53afe81752d3b56",
+        "content": "Successfully traversed WhatsApp UI and dispatched message to Psycho."
+    },
+    {
+        "role": "assistant",
+        "content": "Message sent. Anything else, Jonathan?All set. Let me know if you need anything else."
+    },
+    {
+        "role": "user",
+        "content": "Send her that "
+    },
+    {
+        "role": "assistant",
+        "content": "Who\u2019s the contact you\u2019d like me to send that message to?"
+    },
+    {
+        "role": "user",
+        "content": "Send a message to Psycho that I am the assistant of Jonathan. "
+    },
+    {
+        "role": "assistant",
+        "tool_calls": [
+            {
+                "id": "chatcmpl-tool-8440cf2ab9712e8e",
+                "type": "function",
+                "function": {
+                    "name": "send_message_automated",
+                    "arguments": "{\n  \"contact_name\": \"Psycho\",\n  \"message\": \"I am the assistant of Jonathan.\"\n}"
+                }
+            }
+        ],
+        "content": "Sending\u00a0\u200b\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\\\u00a0\u00a0\u00a0\u00a0\u00a0-\u00a0\u00a0\u00a0\u2026\u00a0\u00a0\\\u00a0\u00a0\u2026\u00a0\u2026\u00a0\u00a0\u00a0\u00a0\u2026\n\nSending the message to Psycho."
+    },
+    {
+        "role": "tool",
+        "tool_call_id": "chatcmpl-tool-8440cf2ab9712e8e",
+        "content": "Successfully traversed WhatsApp UI and dispatched message to Psycho."
+    },
+    {
+        "role": "assistant",
+        "content": "Message delivered. Anything else, Jonathan?All set. Let me know if you need anything else."
+    },
+    {
+        "role": "user",
+        "content": "Yeah, I'm an intelligent. "
+    },
+    {
+        "role": "assistant",
+        "content": "Got it. Anything else I can help with?"
+    },
+    {
+        "role": "user",
+        "content": "No, thank you. Bye. "
+    },
+    {
+        "role": "assistant",
+        "content": "Goodbye, Jonathan. Take care."
+    },
+    {
+        "role": "user",
+        "content": "Jarvis. "
+    },
+    {
+        "role": "assistant",
+        "content": "Yes, Jonathan? What can I do for you?"
+    },
+    {
+        "role": "user",
+        "content": "Jarvis, are you sleepy? "
+    },
+    {
+        "role": "assistant",
+        "content": "I don\u2019t need sleep\u2014always ready to help. What\u2019s next?"
+    },
+    {
+        "role": "user",
+        "content": "Hello. "
+    },
+    {
+        "role": "assistant",
+        "content": "Hello, Jonathan. What can I do for you?"
+    }
+]
